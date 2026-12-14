@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087fbd">
+<title>Pesquisa Lava Jato | Sua opinião importa</title>
+<meta name="description" content="Participe de uma pesquisa rápida sobre hábitos de lavagem automotiva e um possível plano mensal.">
+<style>
+:root{--primary:#087fbd;--dark:#075b91;--secondary:#21b9d5;--bg:#f1f8fc;--surface:#fff;--text:#183247;--muted:#526d7d;--border:#dce9f1;--success:#12805a;--danger:#b4233a;--radius:20px;--shadow:0 10px 35px rgba(17,74,108,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(circle at top right,#d8f4fb 0,transparent 35%),var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+button,input{font:inherit}button{cursor:pointer}
+.hero{background:linear-gradient(135deg,#075b91,#087fbd 65%,#21b9d5);color:#fff;padding:45px 20px 65px;text-align:center;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.hero::before{width:220px;height:220px;top:-100px;left:-70px}.hero::after{width:180px;height:180px;bottom:-110px;right:-30px}
+.hero-content{max-width:620px;margin:auto;position:relative;z-index:1}
+.hero-icon{font-size:42px;display:block;margin-bottom:10px}
+.hero h1{font-size:clamp(29px,6vw,42px);line-height:1.15;margin-bottom:14px;font-weight:800}
+.hero p{font-size:15px;color:#eef9ff;max-width:510px;margin:auto}
+.time-badge{display:inline-flex;gap:7px;margin-top:20px;padding:8px 15px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.13);border-radius:30px;font-size:13px;font-weight:600}
+.container{width:min(100% - 32px,680px);margin:-32px auto 45px;position:relative;z-index:2}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.intro{padding:21px;margin-bottom:20px;display:flex;gap:13px;align-items:flex-start}
+.intro-symbol{width:42px;height:42px;flex-shrink:0;border-radius:13px;background:#e4f6fc;display:grid;place-items:center;font-size:21px}
+.intro h2{font-size:16px;margin-bottom:3px}.intro p{font-size:13px;color:var(--muted)}
+.progress-area{margin:22px 3px}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.progress-track{height:8px;background:#dcecf4;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:inherit;transition:width .25s}
+.question{padding:22px 19px;margin-bottom:17px}.question.invalid{border-color:#e7a4a8}
+.q-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:17px}
+.q-num{width:34px;height:34px;border-radius:11px;background:#e6f5fb;color:var(--dark);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.q-head h3{font-size:16px;line-height:1.45;padding-top:4px}.required{color:var(--danger);font-size:11px;display:block;margin-top:3px;font-weight:600}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:center;gap:12px;border:1.5px solid var(--border);border-radius:13px;padding:13px 14px;cursor:pointer;min-height:52px;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s}
+.option:hover{border-color:var(--secondary);background:#f5fcff}
+.option:has(input:checked){border-color:var(--primary);background:#eaf7fc}
+.option input{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex-shrink:0;border:2px solid #8fa9b8;border-radius:50%;position:relative;cursor:pointer;background:#fff}
+.option input:checked{border-color:var(--primary)}
+.option input:checked::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--primary);top:3px;left:3px}
+.option span{font-size:15px;font-weight:500}
+:focus-visible{outline:3px solid #f3b943;outline-offset:3px}
+.q-error{display:none;color:var(--danger);font-size:13px;margin-top:12px;font-weight:600}
+.question.invalid .q-error{display:block}
+.notification{display:none;background:#fff3e0;color:#7a4d08;padding:13px 15px;border-radius:12px;margin-bottom:16px;font-size:14px;font-weight:600}
+.notification.visible{display:block}
+.optional{padding:22px 19px;margin-top:22px}.optional h3{font-size:16px}.optional .sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:13px;color:var(--text);font-size:16px;background:#fff}
+.field input:focus{border-color:var(--primary)}
+.privacy{font-size:12px;color:var(--muted)}
+.submit,.action{width:100%;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:800;transition:transform .2s}
+.submit{margin-top:24px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 8px 20px rgba(8,127,189,.25)}
+.submit:hover,.action:hover{transform:translateY(-2px)}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}.footer span{color:var(--primary);font-weight:700}
+.success{display:none;padding:28px 20px;text-align:center}.success.visible{display:block}
+.success-icon{width:75px;height:75px;border-radius:50%;background:#e4f8ef;color:var(--success);display:grid;place-items:center;font-size:36px;margin:0 auto 17px;font-weight:800}
+.success h2{font-size:25px;margin-bottom:8px}.success>p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.summary{text-align:left;background:#f3f9fc;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:19px}
+.summary h3{font-size:14px;margin-bottom:10px}
+.summary-item{padding:10px 0;border-bottom:1px solid var(--border)}.summary-item:last-child{border-bottom:none}
+.summary-q{font-size:12px;color:var(--muted)}.summary-a{font-size:14px;font-weight:700}
+.action{margin-top:10px}.copy{color:var(--dark);background:#e7f5fb;border:1px solid #c9e8f5}.whats{color:#fff;background:#12805a}
+.disclaimer{font-size:12px;color:var(--muted);margin-top:19px}.hidden{display:none!important}
+@media(min-width:700px){.hero{padding:58px 20px 85px}.container{margin-top:-40px}.question{padding:25px}.option{padding:15px 17px}.success{padding:35px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-content">
+<span class="hero-icon" aria-hidden="true">🚘💧</span>
+<h1>Pesquisa Lava Jato</h1>
+<p>Queremos ouvir você! Uma pesquisa rápida sobre seus hábitos de lavagem e sua opinião sobre um possível plano mensal. Suas respostas ajudam a montar um serviço melhor.</p>
+<div class="time-badge">⏱ Menos de 1 minuto</div>
+</div></header>
+<main class="container">
+<div id="formSection">
+<section class="card intro"><div class="intro-symbol" aria-hidden="true">💙</div><div>
+<h2>Sua opinião faz a diferença!</h2>
+<p>Responda às cinco perguntas abaixo. Não existem respostas certas ou erradas. Todas as perguntas são obrigatórias.</p>
+</div></section>
+<div class="progress-area">
+<div class="progress-label"><span>Progresso da pesquisa</span><span id="progressText">0 de 5 respondidas</span></div>
+<div class="progress-track" role="progressbar" aria-label="Progresso da pesquisa" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<div id="notification" class="notification" role="alert"></div>
+<form id="surveyForm" novalidate>
+<section class="card question" id="card-q1"><div class="q-head"><div class="q-num">1</div><div><h3>Quantas vezes você lava seu carro por mês?</h3><span class="required">* Resposta obrigatória</span></div></div>
+<div class="options">
+<label class="option"><input type="radio" name="q1" value="1 vez" required><span>1 vez</span></label>
+<label class="option"><input type="radio" name="q1" value="2 vezes"><span>2 vezes</span></label>
+<label class="option"><input type="radio" name="q1" value="3 vezes"><span>3 vezes</span></label>
+<label class="option"><input type="radio" name="q1" value="4 vezes ou mais"><span>4 vezes ou mais</span></label>
+</div><p class="q-error">Selecione uma opção para esta pergunta.</p></section>
+<section class="card question" id="card-q2"><div class="q-head"><div class="q-num">2</div><div><h3>Qual é o preço médio que você paga por uma lavagem?</h3><span class="required">* Resposta obrigatória</span></div></div>
+<div class="options">
+<label class="option"><input type="radio" name="q2" value="Até R$ 30" required><span>Até R$ 30</span></label>
+<label class="option"><input type="radio" name="q2" value="De R$ 31 a R$ 50"><span>De R$ 31 a R$ 50</span></label>
+<label class="option"><input type="radio" name="q2" value="De R$ 51 a R$ 70"><span>De R$ 51 a R$ 70</span></label>
+<label class="option"><input type="radio" name="q2" value="Acima de R$ 70"><span>Acima de R$ 70</span></label>
+</div><p class="q-error">Selecione uma opção para esta pergunta.</p></section>
+<section class="card question" id="card-q3"><div class="q-head"><div class="q-num">3</div><div><h3>Você considera agradável e confortável o local onde espera seu carro ficar pronto?</h3><span class="required">* Resposta obrigatória</span></div></div>
+<div class="options">
+<label class="option"><input type="radio" name="q3" value="Sim" required><span>Sim</span></label>
+<label class="option"><input type="radio" name="q3" value="Não"><span>Não</span></label>
+<label class="option"><input type="radio" name="q3" value="Poderia melhorar"><span>Poderia melhorar</span></label>
+</div><p class="q-error">Selecione uma opção para esta pergunta.</p></section>
+<section class="card question" id="card-q4"><div class="q-head"><div class="q-num">4</div><div><h3>Você pagaria um valor fixo mensal para ter direito a 4 ou 5 lavagens do seu carro por mês?</h3><span class="required">* Resposta obrigatória</span></div></div>
+<div class="options">
+<label class="option"><input type="radio" name="q4" value="Sim" required><span>Sim</span></label>
+<label class="option"><input type="radio" name="q4" value="Não"><span>Não</span></label>
+<label class="option"><input type="radio" name="q4" value="Talvez, dependendo do preço"><span>Talvez, dependendo do preço</span></label>
+</div><p class="q-error">Selecione uma opção para esta pergunta.</p></section>
+<section class="card question" id="card-q5"><div class="q-head"><div class="q-num">5</div><div><h3>Qual valor mensal você consideraria justo por esse plano?</h3><span class="required">* Resposta obrigatória</span></div></div>
+<div class="options">
+<label class="option"><input type="radio" name="q5" value="R$ 80 a R$ 100" required><span>R$ 80 a R$ 100</span></label>
+<label class="option"><input type="radio" name="q5" value="R$ 101 a R$ 130"><span>R$ 101 a R$ 130</span></label>
+<label class="option"><input type="radio" name="q5" value="R$ 131 a R$ 160"><span>R$ 131 a R$ 160</span></label>
+<label class="option"><input type="radio" name="q5" value="Acima de R$ 160"><span>Acima de R$ 160</span></label>
+</div><p class="q-error">Selecione uma opção para esta pergunta.</p></section>
+<section class="card optional">
+<h3>Quer receber novidades do plano? (opcional)</h3>
+<p class="sub">Preencha apenas se quiser receber novidades caso o possível plano mensal seja desenvolvido. Não é obrigatório informar dados pessoais.</p>
+<div class="field"><label for="personName">Seu nome (opcional)</label><input type="text" id="personName" name="personName" placeholder="Como podemos chamar você?" autocomplete="name" maxlength="80"></div>
+<div class="field"><label for="personPhone">Seu WhatsApp (opcional)</label><input type="tel" id="personPhone" name="personPhone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" maxlength="20"></div>
+<p class="privacy">Esta página não envia nem armazena respostas em um servidor.</p>
+</section>
+<button type="submit" class="submit">Enviar respostas</button>
+</form>
+</div>
+<section class="card success" id="successSection" aria-live="polite">
+<div class="success-icon" aria-hidden="true">✓</div>
+<h2>Obrigado pela participação!</h2>
+<p>Suas respostas foram organizadas nesta página. Sua opinião é importante para entender o que as pessoas procuram em um serviço de lavagem automotiva.</p>
+<div class="summary"><h3>📋 Resumo das suas respostas</h3><div id="summaryContent"></div></div>
+<button type="button" class="action copy" id="copyButton">Copiar minhas respostas</button>
+<button type="button" class="action whats" id="whatsappButton">Enviar pelo WhatsApp</button>
+<p class="disclaimer">Importante: as respostas não foram salvas em um servidor. Você pode copiar o resumo ou compartilhá-lo pelo WhatsApp escolhendo o contato desejado.</p>
+</section>
+<footer class="footer">Pesquisa de opinião sobre lavagem automotiva.<br><span>Sua opinião importa.</span></footer>
+</main>
+<script>
+var form=document.getElementById('surveyForm');
+var formSection=document.getElementById('formSection');
+var successSection=document.getElementById('successSection');
+var progressFill=document.getElementById('progressFill');
+var progressText=document.getElementById('progressText');
+var progressBar=document.getElementById('progressBar');
+var notification=document.getElementById('notification');
+var responseText='';
+var questions=[
+{id:'q1',title:'Quantas vezes você lava seu carro por mês?'},
+{id:'q2',title:'Qual é o preço médio que você paga por uma lavagem?'},
+{id:'q3',title:'Você considera agradável e confortável o local onde espera seu carro ficar pronto?'},
+{id:'q4',title:'Você pagaria um valor fixo mensal para ter direito a 4 ou 5 lavagens do seu carro por mês?'},
+{id:'q5',title:'Qual valor mensal você consideraria justo por esse plano?'}
+];
+function selected(id){return document.querySelector('input[name="'+id+'"]:checked');}
+function updateProgress(){var n=0;questions.forEach(function(q){if(selected(q.id))n++;});progressFill.style.width=(n/5*100)+'%';progressText.textContent=n+' de 5 respondidas';progressBar.setAttribute('aria-valuenow',n);}
+questions.forEach(function(q){document.querySelectorAll('input[name="'+q.id+'"]').forEach(function(input){input.addEventListener('change',function(){document.getElementById('card-'+q.id).classList.remove('invalid');updateProgress();});});});
+function contactInfo(){var name=document.getElementById('personName').value.trim();var phone=document.getElementById('personPhone').value.trim();return{name:name,phone:phone};}
+function buildText(){var t='PESQUISA LAVA JATO\nResumo das respostas\n----------------------------\n\n';questions.forEach(function(q,i){t+=(i+1)+'. '+q.title+'\nResposta: '+selected(q.id).value+'\n\n';});var c=contactInfo();if(c.name||c.phone){t+='CONTATO OPCIONAL\n';if(c.name)t+='Nome: '+c.name+'\n';if(c.phone)t+='WhatsApp: '+c.phone+'\n';t+='\n';}t+='----------------------------\nPesquisa de opinião sobre lavagem automotiva.';return t;}
+function renderSummary(){var box=document.getElementById('summaryContent');box.replaceChildren();questions.forEach(function(q,i){var item=document.createElement('div');item.className='summary-item';var qq=document.createElement('div');qq.className='summary-q';qq.textContent=(i+1)+'. '+q.title;var aa=document.createElement('div');aa.className='summary-a';aa.textContent=selected(q.id).value;item.append(qq,aa);box.appendChild(item);});var c=contactInfo();if(c.name||c.phone){var item=document.createElement('div');item.className='summary-item';var qq=document.createElement('div');qq.className='summary-q';qq.textContent='Contato opcional';var aa=document.createElement('div');aa.className='summary-a';aa.textContent=[c.name?'Nome: '+c.name:'',c.phone?'WhatsApp: '+c.phone:''].filter(Boolean).join(' | ');item.append(qq,aa);box.appendChild(item);}}
+form.addEventListener('submit',function(event){event.preventDefault();var firstMissing=null;questions.forEach(function(q){var card=document.getElementById('card-'+q.id);if(!selected(q.id)){card.classList.add('invalid');if(!firstMissing)firstMissing=q;}else{card.classList.remove('invalid');}});if(firstMissing){notification.textContent='Quase lá! Falta responder à pergunta: '+firstMissing.title;notification.classList.add('visible');document.getElementById('card-'+firstMissing.id).scrollIntoView({behavior:'smooth',block:'center'});return;}notification.classList.remove('visible');responseText=buildText();renderSummary();formSection.classList.add('hidden');successSection.classList.add('visible');window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('copyButton').addEventListener('click',async function(){var btn=this;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(responseText);}else{var ta=document.createElement('textarea');ta.value=responseText;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();if(!ok)throw new Error('copy');}btn.textContent='✓ Respostas copiadas!';}catch(e){btn.textContent='Não foi possível copiar';}setTimeout(function(){btn.textContent='Copiar minhas respostas';},2500);});
+document.getElementById('whatsappButton').addEventListener('click',function(){window.open('https://wa.me/?text='+encodeURIComponent(responseText),'_blank','noopener,noreferrer');});
+updateProgress();
+</script>
+</body>
+</html>
